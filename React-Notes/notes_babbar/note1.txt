@@ -1,0 +1,14 @@
+1) Why react ? 
+    component-base / modular code 
+    Reuse / ETU / ETD / writes clean code
+    virtual DOM
+    SPA -> Dynamic adaption
+
+2) Components ? 
+    components ek function hai jo html code deta hai render krne k lie
+    -> component can be created by - class and function 
+    -> but now components are majorly created by functions
+
+3) Props
+    hum attribute ki trah data pass krte hai aur use function k andar use kr skte hai 
+    

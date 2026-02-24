@@ -1,0 +1,34 @@
+*There is no way that we can run js without injecting into html . like create-react pretends that we are not injecting script but behind
+the scenes it injects js in html which can be through page source in browser.
+
+In create-react app Important files  ------
+    # in public folder 
+        a) manifest.json => contains some meta tags details for mobile responsiveness    . 
+        b) robots.txt => This is use for SEO.
+        c) index.html => This is the main page that will  be loaded . Isse SPA bhi kehte hai 
+
+    # in src folder 
+        a) index.js => ye react ka starting point hota hai. js yahi se run hona start hoti hai 
+
+
+
+SPA kya hai ?
+SPA stands for Single Page Access . matlab browser me bas ek hi page load hota hai , sirf content aur elements change hote hai dynamically
+bina page ko load kiye .
+
+<noscript></noscript> => ye tab text print krta hai jab browser me script enable nahi hoti .
+
+
+**********************************************
+
+hmari js kabi b bina html me inject kiye bina run hi nahi ho skti 
+
+1)injection of js in npx create-react-app
+    jab hum npx se banate hai project tab hmara index.html public me hota hai, aur package.json k andr react-scripts isse inject krta hai 
+    jo ki hum page view source me dekh skte hai.
+
+2) injection of js in npm creat vite
+    isme index.html public se bahar hota hai, aur automatically manually index me script main.jsx ko inject kiya hota hai index.html me 
+
+3) jo ReactDOM.createRoot() hota hai isme ReactDOM jo hota hai wo ek apna DOM tree banata hai fir jab page reload hota hai 
+    tab wo browser k dom ko apne reactdom se compare krta hai aur changes wahi krta hai jaha difference ho 

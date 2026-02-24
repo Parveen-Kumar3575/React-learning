@@ -1,0 +1,7 @@
+context API - It is similar to useContext hook 
+
+why context API ?
+- context API came to solve problem of props drilling but aur bhi tools ya library hai jo prop drilling ki problem ko solve krta 
+    hai.
+    jaise redux, zustand etc. aur context API sirf react me exist krta hai but ye same problem vue, angular sabme exist hoti thi.
+

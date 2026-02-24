@@ -1,0 +1,49 @@
+1) what is reactjs ?
+=> reactjs ek library hai js ki jo ki facebook ne bnai thi apni ghost/phantom message problem ko solve krne k liye
+but browser dont understand react it only understands html,css and js .
+
+2) ye ek framewrk nahi hai balki ek library hai 
+=> framewrk vs library 
+    framewrk is a miltary ! jaha kaafi strict hota hai rules jaise naming convention etc. framwork like nextjs and django
+    library is cool dude ! jaha rules itne strict nahi hote 
+    pending.......            
+
+3) why react ? 
+=> helps to maintain and build complex frontend **
+=> jaise agr hum aesa button bna re hai jisse click krne se 3 jagah states change ho rahi ho
+=> baar-baar DOM ko update nahi krta balki virtual dom ko update krta hai 
+=> chhote projects k liye thik nahi , iski need bade projects me hoti hai 
+
+
+4) why react was created ?
+    a) facebook ne react islie bnaya kuiki jo message notification badge hota tha uska message seen kr lene k baad bhi wo update nahi hota tha
+    b) state management kaafi complex ho gya tha , jaise like button k likes ko count krne k liye pura DOM re-render hota tha, aur ek 
+        like button click hone se kayi kaam hote the jisse handle krna mushkil hogya tha 
+
+    # MAIN PROBLEM - "GHOST/PHANTOM NOTIFICATION MESSAGE PROBLEM "
+    ye ek trigger point tha react ko create krne ka , notification red dot se dikhti thi but kayi baar user ko notification show hota tha
+    but jab user uss notification pr click krta tha toh waha koi notification nahi hota tha , jisse ghost message bola gya 
+    
+    -> basically, js aur DOM me sync ki problem thi  
+    -> aur manually DOM update krna complex ho raha tha 
+
+
+5) dheere-dheere jab khan academy aur unsplash jaisi websites ne isse use kia aur conference vergah me iski tareef ki toh iski popularity
+    thodi aur increase ho gayi .
+
+
+6) Addtional Add on to react 
+    a) state management - react dont have state management. (redux, redux toolkit , zustand )
+    b) Router - React dont have router .
+    c) class base component - very old , trend is functional base component , leave company which maintains code in class base comp.
+    d) BAAS App - stands for Backend As A Service. Backend code nahi likhna padta hum backend as a service use krte hai 
+                  (firebase, appwrite, superbase) 
+
+
+7) npm vs npx
+    npm - node package manager 
+    npx - node package executer 
+    -> npm me package install krna hota hai aur npx me package bina install kiye execute hota hai 
+
+7) mainly three ways hote hai react app ko create krne k lie 
+    a) npx create-react-app folderName  // not recomended , very slow

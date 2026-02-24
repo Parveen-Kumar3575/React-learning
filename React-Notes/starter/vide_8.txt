@@ -1,0 +1,22 @@
+1) Important  Interview question
+
+    suppose ek counter project hai increase and decrease number wala 
+    ab usme agr hum 4 baar value add kre ek hi baar me 
+    function add(){
+        setCounter(counter + 1)
+        setCounter(counter + 1)
+        setCounter(counter + 1)
+        setCounter(counter + 1)
+    }
+
+    to agr value 15 hai to ye usse 16 krdega bas, na ki 4 baar add krke 19 
+    reason : kyuki react ki jo fibre algo hai wo kaam ko batches me krti hai 
+
+    islie jab hume aesa kuch krna hota hai , to setCounter ek callBack accept krta hai jisme previous value b aati hai ,
+    
+    function add(){
+        setCounter((prevCounter) => prevCounter + 1)
+        setCounter((prevCounter) => prevCounter + 1)
+        setCounter((prevCounter) => prevCounter + 1)
+        setCounter((prevCounter) => prevCounter + 1)
+    }

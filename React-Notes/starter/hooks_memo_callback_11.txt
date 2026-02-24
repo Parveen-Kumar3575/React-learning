@@ -1,0 +1,130 @@
+MEMOISATION--------------------------
+    Memoisation ek concept hai jisme program kisi value/function ko yaad rakh leta hai aur usko use krta reta hai .
+    jaise agr koi function hai uska result same hai , to program uska result yaad rkh lega aur direct hi answer de dega .
+    instead of , solving and calculating it again .
+
+    like :: 2*3 ka koi func hai to isko yaad rkh lega aur return krdega , baar baar solve krega to memory + resource waste honge,
+    same chiz k lie.
+
+    useMemo -> Value memoize (prevents from unncessary caluclation)
+    useCallback -> function memoize (prevents from unncessary re-render of child components)
+    React.memo -> component memoise
+
+    ** memoise = yaad rakhna + reuse krna
+
+
+USEMEMO ----------------------------------
+1) useMemo  calculative value ko apne pass rkh leta hai , taaki usse fir se kaam na repeat krna pade , 
+    * wo sirf jo last value hoti hai usi ko memoise krta hai , saare results ko nahi 
+    * basicallly it prevents unnecessary expensive task/operation/calculation
+
+2) Syntx : const cachedValue = useMemo(calculative func, [dependencies])
+3) Process :
+    button clicked -> setCount(count+1) -> component re-render -> expensive loop , square done -> UI rendered
+
+
+REACT.memo
+1) ye child component ko uncessary re-render hone se bachata hai .
+2) Syntax : React.memo(func)
+3) ye sirf do bar render krega : on starting, on props change 
+4) But it fails, when function is pass in props , even if func is not change it still renders child because it compare in shallow way.
+5) shallow way means not refernce comparison , only value comparison 
+6) and every time component is renderd a new component creates a new function which react.memo think as different function.
+
+useCallback -----------
+1) useCallback freezes or memoizes the reference of a function.
+2) it overcomes drawback of React.memo , when function is passed which is wrapped in useCallback   , its adress remains same 
+    and it is not recreated again . so, the child does not re-render again .
+
+USEREF----------------
+1) usref mainly do kaam k lie use hota hai :
+    a) to maintain persistent value of a variable across multiple re-renders
+    b) to attch link betweeen doms for manipulations .
+
+2) let colorRef = useRef()      -> when we write this the object with current key is stored in colorRef, like 
+    if we console(colorRef) output will be {current : value}
+
+3) Ex : val.current = val.current +1    for value persistance 
+        button color change for dom manipulation
+
+USEMEMO VS useCallback (both handle expensive operation)
+# usememo => prevents function re-run , stores values 
+# useCallback => runs every-time, prevents function re-create, freezes function reference
+
+
+USECONTEXT -------------------------------------------------------------------------------
+
+1) why useContext ?
+    useContext props drilling ki problem ko solve krne aya 
+    jab child k andr child components hote the to agr innerChild component ko parent se koi data chaiye hota tha, to hume data 
+    pehle Child ko bhejna padta tha 
+    
+    <Page user={user}>
+        <Layout user={user}>
+        <Header user={user} />
+        </Layout>
+    </Page>
+
+    drawback : 
+    - beech k component ko data ni chahiye but lena pad ra hai 
+    - code messy , hard to maintain 
+
+ TO solve this problem useContext came 
+
+2) What is useContext ?
+ useContext was introduced to avoid prop drilling by allowing components to directly access shared data from a context without 
+ passing props through every level .
+
+3) isme consumer hota hai jo prop consume krte hai , and provider jo data provide krte hai .
+4) Syntax : 
+    a) To create context 
+        import {createContext} from "react"
+        const myContext = createContext()
+
+    b) To take value from Provider 
+        <myContext.Provider value={data} >
+            <App />
+        </ myContext.Provider>
+
+    c) import {useContext} from "react"
+        const value = useContext(myContext)
+
+5) Important Steps : 
+    a) Create Context 
+    b) Pass value 
+    c) wrap all child components inside provider 
+    d) Consume the values 
+
+
+USENAVIGATE AND USEPARAMS
+
+
+Loader Function and useLoaderData (optimzation acchi kr dete hai )
+    loader ek aesa function hai jo page load hone se pehle hi api call krke data fetch kr leta hai 
+    jab hum link pr hover krte hai to loader automatically trigger ho jata hai 
+
+    useLoaderData ek react-router hook hai jo api se return kia hua data deta hai .
+
+
+LOADER VS USEEFFECT
+    - loader pehle hi call kr leta hai , it needs a callback which returns a promise
+    - useEffect jab hum page pr click krte hai , fir wo UI render krta hai uske baad api call krta hai fir render krta hai,but 
+        loader is better than useEffect.
+
+
+
+🔹 React.memo – Interview Definition
+React.memo is a higher-order component that prevents unnecessary re-renders of a component by shallowly comparing its props.
+If the props have not changed, React skips re-rendering the component.
+
+🔹 useCallback – Interview Definition
+useCallback is a React Hook used to memoize a function reference so that the same function instance is reused between renders
+unless its dependencies change.
+
+🔹 Why useCallback with React.memo? (Interview Answer)
+When functions are passed as props, their reference changes on every render. This causes memoized child components to re-render.
+useCallback stabilizes the function reference so that React.memo can correctly prevent unnecessary re-renders.
+
+** Usref (interview style)
+useRef is a React Hook that creates a mutable object whose .current property persists across renders without causing a 
+re-render when updated.

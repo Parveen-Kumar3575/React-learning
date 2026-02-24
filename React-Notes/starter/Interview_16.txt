@@ -1,0 +1,6 @@
+1) agr component baar-baar render hota hai to states ki value baar-baar kyu ni initialValue hi reh jaati ?
+    - Normal variable har render me dobara create hota hai
+    👉 isliye wo hamesha initial value pe chala jata hai
+
+    - State (useState) React ki internal memory me store hoti hai
+    👉 isliye re-render ke baad bhi apni previous value yaad rakhti hai

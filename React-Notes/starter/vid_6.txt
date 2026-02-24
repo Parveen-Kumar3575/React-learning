@@ -1,0 +1,57 @@
+1) Real DOM vs Virtual DOM ?
+    Real DOM → Browser ka asli UI structure (HTML elements)
+    Virtual DOM → Virtual DOM ek JavaScript object hai jo browser ke real DOM ka copy hota hai, jo react banata hai .
+                    {
+                        type: "h1",
+                        props: {
+                            children: "Hello"
+                        }
+                        }
+
+                  React iss copy me pehle changes karta hai, fir compare (diff) karke sirf wahi part real DOM me update karta hai jo badla ho.
+
+    ye main me jo createRoot method hai vahi create krta hai virtual tree
+
+    Page reload : saare components re-render hote hai means page repaint hota hai 
+
+2) jab page me gol-gol loading hoti hai tab wo browser pura DOM ko re-load kr ra hota hai 
+
+    🔄 Kaise kaam karta hai?
+    => React Component render hota hai
+    => React Virtual DOM me changes karta hai
+    => React compare karta hai (diffing) — purana Virtual DOM vs naya
+    => Jo changes mile sirf wo hi real DOM me update karta hai (called reconciliation)
+    => UI fast aur efficiently update ho jata hai
+
+
+3) Hydration kya hai ?  => process
+    react jab browser pr apna HTML bhej kr components dikhata hai , uske baad usme interaction daalne k lie js lagata hai react ussi
+    process ko hum hydration kehte hai . 
+    
+    alternate :
+    Jab React server se HTML bhejta hai aur browser wo HTML dikhata hai, uske baad React apna JavaScript logic attach karta hai — jaise events, state, etc. Is process ko Hydration kehte hain.
+
+4) reconciliation kya hai ?  => recursive algorithm
+    => The recursive algorithm react uses to diff one tree with another tree to determine which parts to be changed.
+    => ye ek react algo hai jo virtual aur browser DOM k trees ko compare krta hai aur changes krta hai jaha difference hota hai trees mein
+
+
+5) React Fiber kya hai ?    => architecture, re-implemenation of react engine
+    => Re-implemenation of react engine , pehle engine stack reconciller tha 
+    => React fiber ek smarter react engine hai jo UI ko efficiently render krta hai 
+    => pehle agr multiple calls aati thi rendering ki to wo pura hi UI re-render krta tha aur synchronous tareeke se hota tha, no scheduling, not priorty system 
+    => fiber me agr aesa hua to wo pause kr skta hai aur work prioritize kr skta hai 
+
+    ** pehle sara iktha hi render krta tha page jisse kabi kabi page hang b ho jata tha , but react fiber aesi algo hai jo 
+        kaam ko prioritize krti hai aur smoothly render krti hai .
+
+
+6) engine vs algo vs architecture (fibre is an architecture )
+    Engine ❌
+    Engine usually complete execution system hota hai (jaise JS engine – V8)
+
+    Algorithm ❌
+    Algorithm = step-by-step logic to solve one problem
+
+    Architecture ✅
+    Architecture = poora design + structure jisme multiple algorithms + strategies hoti hain

@@ -1,0 +1,48 @@
+COMPONENT LIFECYCLE ------------------
+rendering -> mounting -> updation -> unmounting
+
+rendering means dom ko virtual version banana
+mounting means usko real dom me insert kr dena  
+
+ABOUT USEEFFECT HOOK ------------------
+
+1) UseEffect hook 
+    useEffect usi component ke render hone ke baad chalta hai jisme wo likha hota hai. Matlab pehle React UI update karta hai, 
+    phir useEffect ke andar likha code run hota hai.
+
+    Ye tab run hota hai jab dependency array me di hui value change hoti hai, lekin technically ye render ke baad execute hota 
+    hai, na ki render ke time.
+    
+    " UseEffect is a js hook that allow us to handle side-effects in functional components. It runs after the components render
+    and can be controlled using a dependency array to decide when it should run . "
+
+2) types : 
+    - runs after every render 
+        useEffect(()=>{})
+
+    - runs at statring only 
+        useEffect(()=>{}, [])
+
+    - runs at given para only 
+        useEffect(() =>{} , [name,age,pass])
+
+3) Cleanup function 
+    Cleanup function useEffect k andr return hota hai , Ye function component ke unmount hone par,
+     ya effect dobara run hone se pehle, resources ko clean karne ke liye execute hota hai.
+
+    isse memory leaks k chances kam hote hai.
+    Memory leak tab hota hai jab program memory use karta rahe,
+    lekin kaam khatam hone ke baad us memory ko chhodta (free) nahi.
+
+    => app dheemi hoti jaati hai
+    => browser hang / crash
+    => performance gir jaati hai
+
+4) Why useEffect ?
+    side effects ko handle krne k lie . 
+    Ex- 
+    a) hum chahte hai ki login krte hi usko detail dikhe apni to detail dikhna login hote hi ek sideEffect hai jo ki 
+       useEfeect handle krta hai .
+    b) har baar render hone pr koi code run ho to wo sideEffect hai.
+    c) counter variable change hone pr koi effect ho wo sideEffect hai.
+    

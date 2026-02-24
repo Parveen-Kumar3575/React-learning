@@ -1,0 +1,22 @@
+1) why we cannot send object directly in props but after storing in variable we can send ?
+=> dekho jo creatElement wala function hai wo behind the scene resposnible hota hai virtual DOM ko create krne k lie
+=> wo apne para mein prop ko object ki trah leta hai 
+    .creatElement(a,{alt : "", href : ""},"Click here ",name)
+
+=> toh jab hum object direct pass krte hai toh wo object mein nahi ata balki separtae ho kr ata hai 
+=> hum direct b pas kr skte hai {{}} ka use krke 
+    <app text={name : "va" } /> X
+    <app text={{name : "va" }} /> -> Correct
+
+
+** simple rule : hum js ki value ko hmesha {} k andr hi bhejte hai jaise array,object vgerah jo js k data hai 
+although string ko b hum {} k andr bhej skte hai same hi hai , choice hai hmari
+
+
+2) props me data hmesha object ki form me hi ata hai 
+
+Interview *****
+jab hum setcount(count+1) multiple time krte hai tab wo ek hi bar update krta hai , balki setcount((prevCount) => prevCount+1)
+me har previous value ?
+    => because react updates are async and batched 
+    => Async means updates are scheduled and batched means rendered into one pass 

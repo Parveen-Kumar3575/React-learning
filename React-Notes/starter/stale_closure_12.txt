@@ -1,0 +1,16 @@
+1) why we use callback updater in setInterval ?
+Inside setInterval, the state value becomes stale due to closures, so we use the functional updater to always get the latest 
+state.
+
+2) What is state closure ?
+    => function k pass state ki old value reh jaati hai , aur wo nayi value ko dekh hi ni pata.
+    => It mainly happens in async operation setInterval,setTimmeout, and API operations. 
+
+    " Inside setInterval, the state value becomes stale due to closures, so we use the functional updater to always get the 
+      latest state "
+
+
+
+Q 3 : When should you use functional state updates?
+
+A: When the new state depends on the previous state OR when updating state inside async operations like setTimeout, setInterval, or promises.

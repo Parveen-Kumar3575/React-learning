@@ -1,0 +1,89 @@
+REACT ROUTER ----------------------------------------
+
+1) What is React Router
+
+    React Router is a client-side routing library for React applications.
+    It allows a Single Page Application (SPA) to behave like a multi-page application by mapping URLs to React components 
+    without reloading the page.
+
+    URL changes
+    Browser does not reload
+    React replaces only the required component
+
+2) What is createBrowserRouter ?    
+    create browser router ek function hai jo route configuration objects ko leke ek router object create krta hai .
+    ye router object :
+    a) puri application ki routing ko represent krta hai 
+    b) navigation, data loading , errors sab manage krta hai 
+
+3) why createReactBrowser 
+    createBrowser ko laya gaya to move React router from UI only navigation to a data-aware, application level routing system.
+
+    pehle jo routing system tha usse koi idea nahi tha data k baare me but ab wo aware hai data ko le kr .
+    createReactBrowser solves what data is needed , how errors are handled and how navigation behaves altogether.
+
+
+4) client side vs server side routing 
+    CLIENT SIDE 
+    client side me navigation browser k andr hoti haijo js handle krta hai 
+        - HTML bas ek baar hi load hoti hai .
+        - baar baar reload nahi hota bas UI change hota hai without ,page reloading
+        - js decides konsa UI dikhana hai 
+
+    SERVER SIDE 
+    server side me navigation server side se deal hoti hai , page hmesha reload hota hai jab b navigation hoti hai 
+        - server pr request jaati hai , aur HTML me response ata hai 
+        - ye client navigation se slow hota hai 
+    
+5) app.jsx me <RouterProvider router={router} /> kaha ja ra h and its details 
+    - ye react k virtual dom me ja ra h 
+    - jab <App /> render hota hai then it is converted as app() -> jsx -> virtual dom 
+    but routerProvider is not a simple component , it is a top level system of react router 
+    
+    Iska kaam:-------
+    Router object ko activate karna
+    URL sunn
+    Decide karna kaunsa route match ho raha hai
+    Us route ka element render karna 
+
+    Interview line :-
+    RouterProvider connects the router object to the React component tree.
+
+6) router={Router} means 
+    router is router object . It provides details like path, elememts, path, history etc.
+    jab ye routerProvider ko milta hai , then ye internally router ko : 
+    - Router ko initialise krta hai 
+    - browser url read krta hai 
+    - routing matching start krta hai 
+
+
+7) Kya RouterProvider ko hamesha App.jsx me return karna padta hai?
+    mostly yes, kyuki links kahi b ho skte hai kisis b page me , aur saare mostly app.jsx me aa kr khatam ho jata hai 
+    so it is good to keep routerPRovider on top level.
+
+    REASONS : 
+    a) RouterProvider must wrap the application so that routing context is available throughout the component tree.
+    b) based on context system 
+        provider upr , consumers  neeche ......... agr beech me hoga fir upr k components routing ko nahi use kr payenge 
+
+    c) single router instance rule : porri app me sirf ek active router, centralized navigation control .
+    
+8) Navlink vs Link vs a
+    a - navigation with page reload 
+    Link - component of react router, navigation without page reload 
+    NaLink - advance of Link, that comes with additional functionalities like isActive, isPending, isTransitioning
+
+9) UseParams and UseNavigate 
+    both are hooks 
+    useParmas is use to read parameter in url dynamically .
+    useNavigate is hook use to navigate through different page without page reaload .
+
+
+10) Outlet and children (child link )
+    - children is also key in createBrowserRouter, 
+    - Outlet React Router ka ek component hota hai jo parent route ke andar child route ko render karne ki jagah (placeholder) 
+      provide karta hai.
+
+11) ROUTER OBJECT can be create in two ways : 
+    a) by object : createBrowserRouter ([ {}, {}, {} ])
+    b) by tags : createBrowserRouter( createBrowsertoChild ( <Route path="">  </Route>))

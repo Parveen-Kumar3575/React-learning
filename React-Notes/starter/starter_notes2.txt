@@ -1,0 +1,40 @@
+VIDEO 2-------
+
+jab hum node install krte hai toh npm aur npx jaise tools bhi install ho jaate hai .
+
+a) npm - ye ek aesa tool / installer hai jo allow krta hai ki hum kisi package ko install kr ske . aur package node_modules me install hoga ,
+        aur fir uski ek entry hogi package.json mein.
+
+b) npx - ye bhi ek tool/ installer hai jo allow krta hai ki hum kisi package ko bina install kiye direct execute kr ske . jaise ki 
+        npx create-react-app folderName 
+
+------------
+1) Percel and vite 
+=>  ye dono ek bundler tool hai , aur ye hmari files ko ek ya do files k andar bundle kr dete hai jisse file size me chhotu aur compressed
+    ho jaati hai , aur browser me jaldi load hoti hai
+
+Percel(zero config Bundler) - mtlab koi configuration file nahi bnani ye khud hi configure kr leta hai ki konsi file execute krna hai.
+Vite - vite b almost aesa hi hai 
+
+2) React-dom and React-Native 
+=> dono hi react k part hai 
+react-dom : ye website k liye use hota hai , sara code html and css k andar convert hota hai .
+react-native : ye apps k liye use hota hai, code native components k andr convert hota hai . For Ex- swift for ios, kotlin for android
+
+=> Steps to create react app 
+    a) npx create-react-app folderName
+    b) npm run start / npm start
+    b) npm run build : creates build folder 
+
+=> Steps to vite app 
+    a) npm create vite@latest folderName
+    b) npm run dev
+
+
+3) npx create-react-app projectName : isme npx ek executer hai, create-react-app ek utility hai mtlb software / tool.
+    npm creat vite@latest : isme npm is package installer and create is utility, vite is bundler
+
+4) software vs tool vs utility
+    software is a broad term like chrome,windows,vs code
+    tool is a type of software jo kisi specific kaam ko krta hai jaise vs(coding tool), git(version control tool)
+    utility is also a type of small/helper tool jo setup, configuration, automation jaise chizo me help kre.

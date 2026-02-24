@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../react1"
+		},
+		{
+			"path": "../../01basicreact"
+		},
+		{
+			"path": "../../01vitereact"
+		}
+	],
+	"settings": {}
+}

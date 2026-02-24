@@ -1,0 +1,98 @@
+1) Redux kya hai ?
+    redux ek state management library hai js ki .
+    ye sirf react ka hi part nahi saare js library me use ho skta hai jaise vue,angular etc.
+
+    iska main kaam :- 
+        a) saare state ko ek centralized jagah pr rkhna 
+        b) state ko predictable tareeke se reducer se hi update krna 
+        c) ek strict flow follow krna : action -> reducer -> store update 
+
+2) React-Redux kya hai ?
+    react-redux ek react ki official binding library hai jo redux ko react se connect krti hai .
+    redux react ko nahi janta hai .
+    react-redux un dono ko jodta hai .ye provide krta hai <provider> , useDispatch, useSelector(state read krne k lie)
+
+    redux = engine , react-redux = wire for react and redux
+
+3) redux toolkit kya hai ? 
+    it is an official recommendation to write redux .pehle redux kaafi complex tha likhna me but redux toolkit is newer and use 
+    nowdays because it is more abstract and easy to write .
+
+
+
+
+IMPORTANT TERMS 
+1) State 
+    state ek plain js object hai jo store me hota hai .
+    initialState object hota hai wahi state hai .
+
+2) Store 
+    store ek central container hota hai that holds entire application state and manages via reducers. Ex- configureStore 
+    store ka kaam : state hold karna, dispatch recieve krna , reducers ko run krna 
+
+3) Action 
+    action ek plain js object that describes what happend . Two main keys in action : Type, payload(which holds values)
+
+4) Action Creator 
+    action creator is function that returns an action object .
+    redux toolkit creates this automatically . 
+    Ex- increment(5) internally created as 
+        const add = (amount) => ({
+                                type: "ADD",
+                                payload: amount
+                                })
+
+5) reducer 
+    reducer is function that takes state, action as para .
+    it takes the current state performs action and returns a new state.
+
+6) Case reducer 
+    case reducer are the functions inside reducers that handle specific actions .
+
+7) Disptach 
+    Dispatch is a function use to send an action to the redux store .
+    Dispatch cycle : store -> reducer -> State update -> UI re render 
+
+8) Slice 
+    slice is a collection of redux logic (state + reducers + actions )  group together.
+    createSlice()
+    Main Kaam : 
+        actions types generate krta hai , action creators banata hai , reducer function create krta hai 
+
+9) payload 
+    payload is a key in action creator which carries out the data of state.
+
+10) Middleware 
+    Middleware is a function that sits between reducers and disptach to modify actions . 
+    redux toolkit me thunk Middleware by default included hota hai .
+
+11) Selector 
+    Selector is the function use to read data from the store .
+    useSelector((state) => state.counter.value)
+
+
+    
+Steps for redux toolkit : 
+1) Install the package of : redux toolkit , react-redux
+2) create the store file and configureStore()
+3) create the createSlice({
+                            name , initialState, reducer
+                            })
+
+
+4) wrap the main.jsx in <Provider store={store}> </Provider>
+
+
+
+INTERVIEW STYLE DEFINITIONS 
+A) Redux:
+Redux is a predictable state management library for JavaScript applications that centralizes application state and updates it 
+using pure reducer functions.
+
+B) React-Redux:
+React-Redux is the official library that connects Redux with React by providing hooks and components to access and update the 
+Redux store.
+
+C) Redux Toolkit:
+Redux Toolkit is the official, recommended approach to writing Redux logic, which simplifies store setup, reducer creation, 
+and state updates with minimal boilerplate.

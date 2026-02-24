@@ -1,0 +1,33 @@
+
+1) Entry point is package.json 
+Important Details -----
+    {} contains info : name, version, testing dependencies, web vitals(performance tracker) 
+
+    {} contains info : start, build , test, eject 
+        ye saari commands hoti hai jo ki terminal me run kr skte hai 
+        # start - hmare code ko browser me live chalata hai , save krne pr auto-reload hota hai 
+        # build - code optimize krta hai, means usse minify aur compress krke build folder me daal deta hai 
+                  creates final version of code for production 
+        # test - bugs ya error check krta hai 
+        # eject - for pro-coders , react ki files ko bahar le ata hai for configuration 
+
+    {} elslintConfig - error dekta hai syntax vgerah k jaise red lines aati hai 
+
+    {} browserList -  code kin browsers k saath compatible hoga 
+
+          ">0.2%",          // World ke 0.2% se zyada users jaha hai, unke browsers
+          "not dead",       // Aise browsers nahi jo purane hain aur support band ho chuki hai
+          "not op_mini all" // Opera Mini ko ignore karo (wo kuch features support nahi karta)
+
+          latest browser it support like safari, chrome, firefox 
+
+
+*** vite ki dev-dependencies production me nahi jaati , react ki dependencies production me jaati hai 
+
+-----------------------------------------------------------------------------------------------------------------------------------
+VITE PACKAGE.JSON 
+----------------------
+
+
+
+
